@@ -1,50 +1,119 @@
-# Welcome to your Expo app 👋
+# Expo + Tamagui + Zustand Starter
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A minimal Expo Router app wired with **Tamagui** (UI + theming) and **Zustand** (state).
+Works out of the box with **Expo Go** on iOS/Web.
 
-## Get started
+## What’s included
 
-1. Install dependencies
+- Expo SDK 53, Expo Router 5
+- Tamagui 1.132.24 with `@tamagui/babel-plugin` configured
+- Zustand store at `stores/useSettings.ts`
+- Basic theming via `tamagui.config.ts`
+- React Native Reanimated already added in Babel
+- iOS/Web scripts
 
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Quick start (existing clone)
 
 ```bash
-npm run reset-project
-```
+npm ci
+npx expo start --localhost -i
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Press i to open iOS simulator
 
-## Learn more
+Press w for web
 
-To learn more about developing your project with Expo, look at the following resources:
+If you change Babel/Tamagui config, restart with cache clear:
+npx expo start -c --localhost -i
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+-----------------
+Create a new project from this template
+Option A (recommended): Use on GitHub
 
-## Join the community
+Click Use this template on GitHub and create a new repo.
 
-Join our community of developers creating universal apps.
+Clone your new repo locally.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Rename the folder to your project name.
+
+Update app.json:
+
+"name": human-friendly name
+
+"slug": URL-safe name (used by Expo)
+
+Install & run:
+
+npm ci
+npx expo start --localhost -i
+
+Option B: Local copy
+
+Duplicate this folder and rename it to your project name.
+
+Re-initialize Git and connect to your new repo:
+
+rm -rf .git
+git init
+git add -A
+git commit -m "init <your-project> from template"
+git branch -M main
+git remote add origin <NEW_REPO_HTTPS_URL>
+git push -u origin main
+
+
+Update app.json "name" and "slug".
+
+Tip: later, when you eject or build dev clients, you’ll set bundle identifiers (iOS) / applicationId (Android). Not needed for Expo Go.
+
+New machine setup
+
+Node LTS (18+; 20 recommended)
+
+Xcode (for iOS Simulator)
+
+Optional (only if you run expo prebuild or dev clients):
+
+sudo gem install cocoapods
+
+
+Then:
+
+npm ci
+npx expo start --localhost -i
+
+Tamagui tips
+
+Keep tamagui and all @tamagui/* packages on the same version.
+
+If you ever see “Can’t find Tamagui configuration”, verify:
+
+npx @tamagui/cli check
+
+
+Edit tokens/themes in tamagui.config.ts.
+
+Troubleshooting
+
+Black screen in simulator (stale Expo Go):
+
+xcrun simctl uninstall booted host.exp.Exponent || true
+npx expo start --localhost -c
+
+
+Weird plugin/babel errors after edits:
+
+npx expo start -c
+
+
+Metro can’t find modules: ensure you’re in the project folder and you ran npm ci.
+
+Folder notes
+
+This template tracks only source code. Generated outputs (like node_modules, web-build, ios, android, etc.) are intentionally git-ignored.
+
+Update .gitignore if your workflow needs different behavior.
+
+Enjoy building! 🚀
+
+
+If you want, I can also add a tiny Node script later that auto-updates `app.json` (`name`/`slug`) from a single command to speed up renaming.

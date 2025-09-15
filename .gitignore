@@ -1,13 +1,19 @@
-# Node / Expo
-node_modules/
+# Native (if you ever run `expo prebuild`)
+ios/
+android/
+
+# Expo / RN
 .expo/
 .expo-shared/
 web-build/
 dist/
 
-# Native folders (if you ever run `expo prebuild`)
-ios/
-android/
+# Node
+node_modules/
+my-app/node_modules/
+
+# Backup of old inner repo (if you ever used one)
+.git_my-app_backup/
 
 # System / editor
 .DS_Store
